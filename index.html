@@ -92,6 +92,8 @@ details[open]>summary svg{transform:rotate(180deg)}
 .fila{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--linea)}
 .fila:first-child{border-top:0}
 .fila>:last-child{text-align:right}
+.par{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+@media(max-width:860px){.par{grid-template-columns:minmax(0,1fr)}}
 .apil{display:flex;gap:3px;height:12px;margin:4px 0 18px}
 .apil i{border-radius:6px;min-width:4px}
 .pista{position:relative;height:8px;background:var(--sup2);border-radius:4px;margin:7px 0 15px}
@@ -102,7 +104,7 @@ details[open]>summary svg{transform:rotate(180deg)}
 .lect summary{display:block;text-align:center;padding:14px 10px;min-height:76px}
 .lect summary b{display:block;font-size:17px;font-weight:660}
 .lect summary{position:relative}.lect summary svg{position:absolute;right:9px;top:9px;width:15px;height:15px}
-.lect p{padding:0 14px 14px;text-align:center}
+.lect .nada{padding:0 14px 14px;text-align:center}
 .grupos{columns:2;column-gap:20px;margin-top:20px}
 .grupos .hoja{break-inside:avoid;margin-bottom:20px}
 .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:20px}
@@ -133,6 +135,25 @@ dialog[open]{animation:lado .24s cubic-bezier(.2,.8,.2,1)}
 .det{padding:calc(14px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
 .det .tope{display:flex;justify-content:flex-end}
 #dx{width:44px;height:44px;border-radius:50%;background:var(--sup2);display:grid;place-items:center}
+.inf{display:inline-grid;place-items:center;width:30px;height:30px;margin:-7px -5px -7px 2px;vertical-align:middle;color:var(--marca);border-radius:50%;flex:none;position:relative}
+.inf::after{content:"";position:absolute;inset:-7px}
+.inf svg{width:19px;height:19px;transform:none!important;color:inherit!important;position:static!important}
+#inf{width:min(440px,calc(100vw - 32px));height:fit-content;max-height:min(80dvh,640px);margin:auto;border-radius:24px;background:var(--sup);overflow-y:auto}
+#inf[open]{animation:aparece .16s ease-out}
+.pop{padding:24px 24px 20px}
+.pop h2{font-size:20px;margin-bottom:8px}.pop p{margin:0 0 12px}
+.pop .caja{background:var(--sup2);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.lect button.t{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:14px 10px;min-height:78px;text-align:center;position:relative;width:100%}
+.lect button.t b{display:block;font-size:17px;font-weight:660}
+.lect button.t svg{position:absolute;right:9px;top:9px;width:17px;height:17px;color:var(--marca)}
+.niv{font-size:13px;font-weight:650;padding:4px 10px;border-radius:9px;background:var(--sup2);white-space:nowrap}
+.niv.alto{color:var(--baja);background:color-mix(in srgb,var(--baja) 13%,var(--sup))}.niv.medio{color:var(--aviso);background:var(--aviso2)}.niv.bueno{color:var(--sube);background:color-mix(in srgb,var(--sube) 13%,var(--sup))}
+.pasos{list-style:none;margin:4px 0 14px;padding:0}
+.pasos li{position:relative;padding:0 0 14px 30px}
+.pasos li::before{content:"";position:absolute;left:5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--marca)}
+.pasos li:not(:last-child)::after{content:"";position:absolute;left:10px;top:19px;bottom:-4px;width:1.5px;background:var(--linea)}
+.texto p{margin-bottom:10px}.texto p b{display:block;font-size:14px;color:var(--gris);font-weight:600}
+summary .sub{display:block;font-size:14px;color:var(--gris);font-weight:400;letter-spacing:0;margin-top:1px}
 .entrada{max-width:420px;margin:7vh auto;text-align:center}
 .entrada input{width:100%;height:50px;margin:18px 0 12px;padding:0 16px;font-size:16px;text-align:center;border:1px solid var(--gris);border-radius:14px;background:var(--fondo)}
 .vacio{padding:90px 20px;text-align:center}
@@ -152,7 +173,7 @@ main{padding:4px 14px 24px}footer{padding-bottom:calc(92px + env(safe-area-inset
 .lect{grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 18px}.grupos{columns:1;margin-top:16px}.grupos .hoja{margin-bottom:14px}
 .it{gap:10px;grid-template-columns:minmax(0,1fr) 58px auto}.it.av{grid-template-columns:42px minmax(0,1fr) 58px minmax(80px,auto)}.mini{width:58px}
 .mapa{grid-template-columns:1fr 1fr}.segm button{min-width:0;height:42px;padding:0 13px}input[type=range]{height:44px}
-dialog{width:100vw}dialog[open]{animation-name:sube}.det{padding-left:16px;padding-right:16px}}
+#dlg{width:100vw}#dlg[open]{animation-name:sube}.det{padding-left:16px;padding-right:16px}}
 @media(max-width:360px){.segm button{padding:0 9px;font-size:13.5px}.grande{font-size:40px}.it,.it.av{gap:9px}.it{grid-template-columns:minmax(0,1fr) 48px auto}.it.av{grid-template-columns:38px minmax(0,1fr) auto}.it.av .mini{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -166,6 +187,7 @@ dialog{width:100vw}dialog[open]{animation-name:sube}.det{padding-left:16px;paddi
 <main id="m"></main>
 <footer>Dinero inventado, sin comisiones ni impuestos. Precios de Yahoo Finance, con unos 15 minutos de retraso en bolsa. No es asesoramiento financiero.</footer>
 <dialog id="dlg" aria-label="Detalle"></dialog>
+<dialog id="inf" aria-label="Explicación"></dialog>
 <script>
 "use strict";
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -185,9 +207,100 @@ const fmom=t=>(esHoy(t)?"Hoy":F3.format(t))+", "+fhora(t);
 const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const ICO={cartera:"M3 8a2 2 0 0 1 2-2h13v4M3 8v9a2 2 0 0 0 2 2h14V10H5a2 2 0 0 1-2-2M15.5 14.5h.01",mercados:"M3 17l5-6 4 3 7-9M14 5h5v5",simular:"M4 6h8M16 6h2M4 16h2M10 16h8M14 4v4M8 14v4",riesgo:"M11 3l7 3v5c0 4-3 7-7 8.500C7 18 4 15 4 11V6zM11 8v3M11 14.500h.01",historial:"M11 6v5l3.500 2M4 11a7 7 0 1 0 2-5M4 4v3.500h3.500"};
 const CHEV='<svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 8l6 6 6-6"/></svg>';
-const LETRA={letras:"€",world:"W",oro:"Au",btc:"₿",sp500:"S"};
-let D,V,F,P,A,K,M,R,INTRA,col={},est={vista:"cartera",rango:"1D",comp:false,per:"1 día",mapa:false,drango:"1D",ab:{}};
+const LETRA={letras:"€",world:"W",bonos:"%",oro:"Au",btc:"₿",sp500:"S"};
+let D,V,F,P,A,AV,K,M,R,INTRA,col={},est={vista:"cartera",rango:"1D",comp:false,per:"1 día",mapa:false,drango:"1D",ab:{}};
 const DIAS={"1S":7,"1M":30,"1A":365,"5A":1826,"Todo":1e5};
+
+/* ---------- explicaciones ---------- */
+const INFO={
+cartera:["Tu cartera","Lo que valdrían hoy todas tus inversiones juntas.","El número grande incluye el dinero que has ido metiendo. Lo que ganas o pierdes de verdad es lo que sale debajo, en verde o rojo."],
+comparar:["Comparar","Pone tu cartera al lado de otras opciones, todas partiendo de cero.","Sirve para saber si merece la pena complicarse. Si durante años pierdes contra «Todo a MSCI World», quizá sobra algo. En pocos meses no significa nada."],
+inversiones:["Tus inversiones","Cada línea es algo que tienes. A la derecha, lo que vale y cuánto ha cambiado en el último día.","La línea pequeña es el último mes. Toca cualquiera para ver de qué depende y qué lleva dentro."],
+prox:["Próxima compra","Cada mes entran 300 € y se reparten solos.","Van a lo que se ha quedado por debajo de su objetivo. Así compras más de lo que ha bajado y menos de lo que ha subido, sin tener que adivinar nada."],
+rep:["Reparto","Qué parte del dinero va a cada cosa. Es la decisión que más pesa en el resultado, más que elegir el día de compra.","Si algo sube mucho, ocupa más de lo que querías y tu riesgo cambia sin darte cuenta. Por eso se recoloca cuando se desvía más de 5 puntos."],
+nums:["Cómo leer los números","<b>Rentabilidad:</b> lo que has ganado en porcentaje, sin contar el dinero que entra.","<b>Peor caída:</b> lo máximo que has bajado desde un punto alto. <b>Volatilidad:</b> cuánto se mueve. Un 10 % es tranquilo, un 15-20 % es la bolsa y un 50 % o más, el Bitcoin."],
+seguir:["Para seguir de cerca","Mercados que no tienes comprados, pero que ayudan a entender por qué se mueve lo tuyo.","Por ejemplo, el Nasdaq suele adelantar lo que pasará con tu MSCI World, y el dólar cambia lo que valen tus inversiones en euros."],
+Bolsa:["Bolsa","Cada índice junta a las mayores empresas de un sitio. Si sube, es que en conjunto valen más.","Depende de tres cosas: lo que se espera que ganen, los tipos de interés y el miedo. Importa la sorpresa: una mala noticia esperada puede no mover nada."],
+"Tipos y miedo":["Tipos y miedo","<b>El bono de EE. UU.</b> dice cuánto se paga por prestar a 10 años al país más importante. Es la vara con la que se mide todo lo demás.","<b>El VIX</b> dice cuánto movimiento espera la bolsa para el próximo mes. Van sin verde ni rojo porque aquí subir no es bueno ni malo por sí solo."],
+"Materias primas":["Materias primas","Cosas físicas: energía, metales, oro. No dan beneficios ni intereses, solo valen lo que otro pague.","Se mueven por guerras, cosechas, obras y por el dólar, que es la moneda en la que se venden."],
+Divisas:["Divisas","Cuánto vale una moneda en otra. Suele fortalecerse la del país con tipos más altos, o la que se busca cuando hay miedo.","No llevan color porque lo que es bueno para quien vende fuera es malo para quien compra."],
+Cripto:["Cripto","Monedas digitales sin empresa ni país detrás. Su precio depende casi solo de cuánta gente quiera comprar.","Suelen ir con la bolsa, pero con golpes mucho mayores. Sufren cuando suben los tipos."],
+mapa:["Mapa","Lo mismo que la lista, pero en colores: más intenso, más se ha movido.","Sirve para ver de un vistazo si cae todo a la vez (miedo general) o solo un grupo."],
+simular:["Simular","Calcula qué habría pasado con precios reales de estos años.","Sirve para hacerte a la idea de las caídas, no para elegir lo que más subió. Lo que ganó en los últimos cinco años muchas veces no es lo que gana en los siguientes."],
+opciones:["Frente a otras opciones","Mismo dinero y mismas fechas, metido en otra cosa.","Mira las dos columnas a la vez: lo que habrías ganado y la peor caída que habrías tenido que aguantar."],
+mam:["Mes a mes","Lo que ganó o perdió la mezcla cada mes, sin contar el dinero que entra.","Fíjate en que hay meses rojos hasta en los años buenos. Es lo normal."],
+escen:["¿Y si…?","Aplico a lo que tienes hoy unas caídas parecidas a las de otras crisis.","Son supuestos míos, no una predicción. La pregunta útil es: si pasara, ¿aguantarías sin vender? Si la respuesta es no, tu cartera tiene demasiado riesgo."],
+caidas:["Caídas","Cuánto habrías estado por debajo de tu punto más alto en cada momento.","Es la mejor medida de lo que se sufre. Tras caer un 20 % hay que subir un 25 % para volver, y tras un 50 %, un 100 %."],
+cor:["Si se mueven a la vez","<b>1:</b> van juntos. <b>0:</b> cada uno a lo suyo. <b>−1:</b> al revés.","Mezclar cosas que no van juntas suaviza los golpes. Cuidado: en los pánicos grandes casi todo cae a la vez."],
+empresas:["Las empresas del índice","Un índice sube o baja por sus empresas, y las grandes pesan mucho más.","«Lo que más empuja» multiplica lo que se ha movido cada una por su peso: Apple con un 1 % cuenta más que una pequeña con un 10 %. Cada una va en su moneda."],
+cadenas:["Cadenas","Una cosa lleva a otra: esto cae, luego aquello sube. Ayudan a entender las noticias.","<b>Muy probada:</b> medida en estudios con muchos datos. <b>Repetida:</b> ha pasado varias veces. <b>Dudosa:</b> se dice mucho, pero falla. No dan ventaja para ganar al mercado, que también las conoce."],
+situacion:["Situación actual","Un resumen de lo que está moviendo los mercados y cómo te toca a ti.","Está escrito a mano en la fecha que pone, no se actualiza solo. Los precios de cada tema sí. Se renueva con la revisión mensual."],
+alter:["Carteras que dejamos fuera","Otras formas conocidas de repartir el dinero, con los mismos plazos y precios reales.","Toca una y se cargará arriba en el simulador. No elijas la que más ganó: mira cuál habrías aguantado sin vender."],
+consul:["Opinión de consultor","Las preguntas incómodas que haría alguien de fuera sobre esta cartera.","Está escrito en la fecha que pone y es información para pensar, no asesoramiento financiero personal."],
+examen:["¿Se cumplen las cadenas?","Cojo los precios reales de cada semana y miro si las dos cosas se movieron como dice la cadena.","<b>Se cumple:</b> la relación se nota. <b>Casi no se ve:</b> existe poco o a ratos. <b>Va al revés:</b> aquí la teoría falla. Que vayan juntas no prueba que una cause la otra."],
+predi:["Predicciones con fecha","Las escribo antes, con su probabilidad, y la app las corrige sola con los precios.","Si digo 80 %, debería acertar 8 de cada 10. La nota va de 0 (perfecto) a 1 (desastre): tirar una moneda da 0,25. Con tan pocas, hace falta tiempo para saber si sé o tuve suerte."],
+revision:["Revisión del mes","El botón copia un informe con tu cartera, los mercados y las últimas compras.","Se lo pegas a Claude, mira qué ha cambiado y, si hace falta, te manda un archivo nuevo. Muchos meses lo correcto será no tocar nada."]};
+// de qué depende cada cosa: [qué es, sube si, baja si, ojo]
+const MOV={
+world:["Compras un trocito de 1.249 empresas de 23 países ricos. Como tres cuartas partes son de EE. UU., ya llevas dentro casi todo el S&P 500.",["Las empresas ganan más de lo esperado","Bajan los tipos sin que haya recesión","El dólar se fortalece frente al euro"],["Decepciona la inteligencia artificial","Suben los tipos por sorpresa","Llega una recesión"],"No incluye China, India ni otros países emergentes."],
+bonos:["Prestas dinero a países del euro durante 1 a 3 años y te pagan intereses. Son bonos cortos: se mueven poco.",["El BCE baja tipos o se espera que los baje","Hay miedo y la gente busca seguridad"],["El BCE sube tipos: por cada punto, cerca de un 2 % menos","Crecen las dudas sobre la deuda de algún país"],"Los bonos largos (10 años o más) ganan y pierden mucho más. Los cortos encajan mejor si no está claro que los tipos hayan tocado techo."],
+letras:["No son bonos ni Letras. Es un fondo que da el interés que se pagan los bancos del euro de un día para otro, cerca del tipo del BCE.",["El BCE sube tipos"],["El BCE baja tipos: ganas menos, pero no pierdes"],"Es para dinero que vas a necesitar pronto. Como tú tienes tu colchón aparte, aquí va al 0 %."],
+oro:["Un metal que no da intereses. Se compra como refugio y lo compran mucho los bancos centrales.",["Bajan los tipos reales (tipos menos inflación)","Se debilita el dólar","Los bancos centrales compran más"],["Suben los tipos reales: otras cosas pagan y el oro no","Se fortalece el dólar"],"Una guerra no basta para que suba. En 2026 ha caído con la de Irán, porque trajo tipos más altos."],
+btc:["Moneda digital con cantidad limitada. No tiene beneficios que medir, así que nadie sabe cuánto debería valer.",["Entra dinero en sus fondos","Bajan los tipos y la gente se arriesga más"],["Suben los tipos","Quien compró con dinero prestado se ve obligado a vender","Aparecen dudas sobre su seguridad"],"No es un refugio: desde 2020 suele caer cuando cae la bolsa."],
+"^GSPC":["Las 500 grandes de EE. UU. Las diez primeras pesan un 36 %.",["Buenos beneficios","Bajan los tipos sin recesión"],["Tipos más altos de lo esperado","Decepción con la IA"],""],
+"^NDX":["Las 100 mayores del Nasdaq, sin bancos. Casi todo tecnología.",["Más gasto en IA que da frutos","Bajan los tipos"],["Suben los tipos: sus beneficios están lejos en el tiempo","Recortes en el gasto de IA"],"Tras la burbuja de 2000 tardó unos 15 años en recuperar su máximo."],
+"^STOXX50E":["Las 50 grandes de la zona euro: lujo, bancos, industria, ASML.",["Energía más barata","Paz en Ucrania o en Irán"],["Petróleo y gas caros","Aranceles"],""],
+"^IBEX":["Las 35 grandes de España. Mandan los bancos, Inditex e Iberdrola.",["Tipos algo más altos: ayudan a los bancos","Buen turismo"],["Sube la prima de riesgo","Problemas en Latinoamérica, donde ganan mucho"],"Tu trabajo ya depende de España. No hace falta apostar además por su bolsa."],
+"^GDAXI":["Las 40 grandes de Alemania. Industria y exportación.",["Más gasto público alemán","Energía barata"],["Gas caro","China compra menos"],""],
+"^N225":["225 grandes de Japón.",["Yen débil: ayuda a los exportadores"],["El Banco de Japón sube tipos y el yen se dispara"],""],
+"^TNX":["Lo que paga EE. UU. por pedir prestado a 10 años. Aquí ves el interés, no el precio del bono.",["Más inflación","Más deuda pública: cada punto extra sobre el PIB suma unas 2 o 3 centésimas","La Reserva Federal endurece el tono"],["Miedo a una recesión","La inflación baja"],"Cuando sube, los bonos que ya existen pierden valor. Por encima del 5 % aprieta a casi todo."],
+"^VIX":["Cuánto movimiento espera la bolsa de EE. UU. para el próximo mes.",["Sustos y ventas rápidas"],["Semanas tranquilas"],"Cuando ha pasado de 40, la bolsa casi siempre estaba más alta un año después. Pero son solo nueve episodios."],
+"GC=F":["El oro en dólares la onza. El tuyo está en euros, por eso no se mueven igual.",["Bajan los tipos reales","Compras de bancos centrales"],["Dólar fuerte","Tipos reales al alza"],""],
+"BZ=F":["El petróleo de referencia en Europa.",["Cortes en Ormuz o guerra en el Golfo","Recortes de la OPEP"],["Paz o reapertura de rutas","Recesión: se consume menos"],"Llega a los precios muy rápido: casi todo el efecto se nota en cuatro meses. También encarece el betún."],
+"NG=F":["El gas en EE. UU. El europeo va por su cuenta.",["Frío intenso","Más exportación en barco"],["Invierno suave","Almacenes llenos"],"De los precios más locos que hay. Un 5 % en un día es normal."],
+"HG=F":["Metal de cables, obra, coches eléctricos y centros de datos.",["Crece la industria, sobre todo en China","Se cierra alguna mina grande"],["China se frena"],"Lo llaman «doctor cobre» porque suele notar pronto cómo va la economía. No siempre acierta."],
+"EURUSD=X":["Cuántos dólares te dan por un euro.",["El BCE sube más que la Reserva Federal"],["La Reserva Federal sube más","Miedo: se busca el dólar"],"Si el euro sube, tu MSCI World vale menos en euros aunque las empresas no se muevan."],
+"EURPLN=X":["Cuántos zlotys te dan por un euro.",["Tensión en Ucrania o miedo general: el zloty se debilita"],["Se acerca la paz","Polonia mantiene tipos altos"],"Si sube, tus euros compran más en Polonia."],
+"JPY=X":["Cuántos yenes te dan por un dólar.",["EE. UU. paga mucho más interés que Japón"],["Japón sube tipos","Pánico: se devuelven préstamos en yenes"],"Mucha gente pide prestado en yenes para invertir fuera. Si el yen sube de golpe, venden de todo a la vez, como en agosto de 2024."],
+"BTC-EUR":["La mayor criptomoneda, en euros.",["Entra dinero en sus fondos","Bajan los tipos"],["Suben los tipos","Ventas forzadas"],"Es lo mismo que llevas en tu cartera."],
+"ETH-EUR":["La segunda. Se usa para aplicaciones y pagos digitales.",["Sube el Bitcoin","Más uso de su red"],["Baja el Bitcoin, y suele caer más"],""]};
+const NIVEL={A:["Muy probada","bueno"],B:["Repetida","medio"],C:["Dudosa","alto"]};
+// [grupo, título, nivel, pasos, tarda, se rompe si, dato]
+const CAD=[
+["Guerra y energía","Guerra que corta la energía","B",["Se corta una ruta o un país productor","Suben petróleo, gas y transporte","Sube la inflación","Los bancos centrales suben tipos","Bajan bonos y empresas caras, y se enfría la economía"],"De semanas a un año y medio","La ruta se reabre pronto. Entonces los últimos pasos no llegan.","Es la cadena de 2026."],
+["Guerra y energía","Ataque que no toca la energía","B",["Salta la noticia","Cae la bolsa un poco, bajan viajes y sube la defensa","El petróleo amaga y se da la vuelta","En semanas se olvida"],"De días a uno o dos meses","Se alarga, entra una potencia o corta una ruta.","El caso más reciente es Cuba, el 28 de diciembre de 2026: la bolsa de EE. UU. bajó menos de un 1 %."],
+["Guerra y energía","El petróleo llega a la compra","A",["Sube el petróleo","Sube la gasolina","Suben el transporte y la industria","Sube lo que compras"],"El 90 % del efecto, en 4 meses","Los impuestos o las ayudas lo amortiguan.","Medido por el FMI."],
+["Guerra y energía","Gas, fertilizante y comida","A",["Sube el gas","Se encarece el amoniaco, donde el gas es el 70-80 % del coste","Sube el fertilizante","Sube la comida"],"Muchos meses","Hay reservas de grano o buenas cosechas.","Agencia Internacional de la Energía."],
+["Guerra y energía","Barcos más caros","A",["Se cierra una ruta y hay que rodear","Faltan barcos y contenedores","Se dobla el precio del flete","La inflación sube unos 0,7 puntos"],"Lo peor llega al año","Sobran barcos o cae la demanda.","FMI, 143 países."],
+["Guerra y energía","Se acerca la paz","B",["Aparece un acuerdo creíble","Baja la defensa","Suben cemento y construcción","Se fortalecen monedas cercanas, como el zloty"],"Días. El mercado se adelanta","La negociación fracasa y se deshace todo.","Visto varias veces con Ucrania."],
+["Tipos de interés","Subida por sorpresa","A",["El banco central sube más de lo esperado","Los beneficios futuros valen menos hoy","La bolsa cae cerca de un 1 % por cada cuarto de punto","Los bonos largos sufren más"],"Minutos","Si todos lo esperaban, casi no pasa nada.","Bernanke y Kuttner."],
+["Tipos de interés","Subida de tipos y economía real","A",["Suben los tipos","Se encarecen hipotecas y préstamos","Se compran menos casas y se invierte menos","Baja la inflación, y también el empleo"],"Entre 12 y 18 meses","Los hogares tienen hipoteca fija o mucho ahorro.","Red de estudios del BCE."],
+["Tipos de interés","Del euríbor a tu calle","B",["El BCE sube o se espera que suba","Sube el euríbor","Suben las hipotecas variables al revisarse","Queda menos dinero para gastar"],"De 6 a 12 meses","Hipotecas a tipo fijo.","Hoy, unos 87 euros más al mes por cada 150.000 a 25 años."],
+["Tipos de interés","Bajan los tipos","B",["El banco central baja","Sin recesión: la bolsa subió de media un 18-20 % en un año","Con recesión: cayó un 12-14 %"],"Un año","Lo que cuenta es el motivo de la bajada.","Son pocos casos."],
+["Tipos de interés","Inflación alta: bolsa y bonos caen juntos","B",["La inflación pasa del 3 % y no baja","El banco central sube tipos","Caen los bonos, y las acciones valen menos","Los bonos dejan de compensar a la bolsa"],"Mientras dure la inflación","La inflación vuelve hacia el 2 %.","De 2022 a 2024 fueron muy de la mano. En 2022, la bolsa de EE. UU. perdió un 14 % en euros y los bonos euro un 18 %."],
+["Tipos de interés","Suben los tipos, cae el Bitcoin","A",["La Reserva Federal endurece","Los grandes inversores se arriesgan menos","Venden cripto a la vez que bolsa"],"Días o semanas","Una noticia propia del Bitcoin pesa más.","FMI. Antes de 2020 iba por libre; desde entonces se mueve más con la bolsa."],
+["Deuda y crédito","Más deuda pública, tipos largos más altos","A",["Un país gasta más de lo que ingresa","Tiene que vender más deuda","Los inversores piden más interés a largo plazo","Se encarecen hipotecas y empresas"],"Años","El banco central compra esa deuda.","Cada punto más de deuda sobre el PIB sube los tipos largos unas 2-3 centésimas (Reserva Federal). Poco cada vez, pero se acumula."],
+["Deuda y crédito","El crédito avisa","A",["Las empresas flojas empiezan a pagar más por endeudarse","Dejan de invertir y contratar","Llega la recesión"],"De meses a un año","Un susto corto que se pasa.","Avisa mejor que casi cualquier otro dato."],
+["Deuda y crédito","Burbuja con deuda","A",["Todos compran algo que sube","Compran con dinero prestado","Baja el precio y hay que vender para devolver","La caída se contagia a los bancos"],"Años","Si no hay deuda detrás, el daño es mucho menor.","17 países, 140 años."],
+["Deuda y crédito","Inteligencia artificial a crédito","C",["Se gasta un billón en centros de datos","Parte se paga con deuda","Los ingresos tardan en llegar","Sube el coste de esa deuda","Se recorta el gasto y cae la tecnología"],"No se sabe","Los ingresos llegan a tiempo.","Es una posibilidad que vigilan muchas casas, no algo demostrado."],
+["Deuda y crédito","Un país se endeuda demasiado","B",["Déficit alto año tras año","Los inversores piden más interés que al vecino","Pagar intereses come el presupuesto","Bajan la nota y venden más","Rescate con recortes, o el BCE compra deuda"],"Años de calma y semanas de pánico","Crece la economía o el BCE se planta, como en 2012.","Francia, en 2026, va por el segundo paso. La compra del BCE (TPI) nunca se ha usado."],
+["Deuda y crédito","Paro, casas e impagos","A",["Una crisis destruye empleo","Quien pierde el sueldo tira de ahorros","Bajan los precios de las casas","Quien debe más de lo que vale su casa no puede vender para pagar","Suben los impagos y los bancos cortan el crédito"],"De uno a tres años","Hay ayudas, ahorro o la casa vale más que la deuda.","Lo que más cuenta es que coincidan las dos cosas: sin sueldo y debiendo de más (18 países europeos). En España hoy solo falla el 1,3 % de las hipotecas."],
+["Dólar y comercio","Dólar fuerte, emergentes débiles","A",["Sube el dólar un 10 %","Se encarece su deuda, que está en dólares","Recortan o suben tipos","Producen un 1,9 % menos"],"Un año, y dura dos y medio","Países con poca deuda en dólares.","FMI."],
+["Dólar y comercio","Aranceles","A",["Un país pone un impuesto a lo que viene de fuera","Lo paga casi todo quien compra dentro","Suben sus precios","El comercio se va por otros países"],"Casi inmediato","El vendedor baja precios para no perder el cliente.","94 % pagado por el comprador en 2025."],
+["Dólar y comercio","China abarata sus productos","A",["En China sobra producción","Exporta más barato","Europa importa más barato"],"Unos 6 meses","Aranceles, o que China se recupere.","Baja hasta medio punto los precios de importación. En la compra se nota mucho menos (BCE)."],
+["Oro y comida","Bancos centrales y oro","B",["Los países temen sanciones o dependen menos del dólar","Compran oro en lugar de dólares","El oro sube aunque los tipos también suban"],"Años","Los tipos reales suben mucho, como en 2026.","Desde 2022 pesan más de un 20 % de la demanda (BCE)."],
+["Oro y comida","El Niño","B",["Se calienta el Pacífico","Falla la lluvia en Asia y sobra en Sudamérica","Suben arroz, azúcar, aceite de palma y cacao","La comida mundial sube cerca de un 5 %"],"Un año","Buenas cosechas en otros sitios.","En Europa es dudoso, según un estudio del Banco de España."],
+["En la bolsa","Pocas empresas mandan mucho","B",["Unas pocas suben sin parar","Pesan cada vez más en el índice","Tu fondo diversificado depende de ellas","Si fallan, arrastran a todo"],"Años","Sus beneficios crecen al mismo ritmo.","Con el índice muy concentrado, el resto lo hizo mejor a 5 años el 88 % de las veces. Pero a un año, la bolsa subió más veces de las que bajó."],
+["En la bolsa","Pánico y rebote","B",["Mala noticia inesperada","Venta masiva y VIX por encima de 40","Venden hasta los que no querían","Rebote cuando menos se espera"],"Días y meses","Crisis de bancos: en 2008 siguió cayendo meses.","La mitad de los mejores días están a menos de 12 días de los peores."],
+["En la bolsa","Curva de tipos invertida, recesión segura","C",["Los tipos cortos superan a los largos","Se anuncia recesión"],"De uno a dos años","En 2022-2024 no llegó.","No la uses sola."],
+["Tu trabajo","De Ormuz a la licitación desierta","B",["Sube el petróleo","Suben el betún y la energía","El contrato no permite revisar precios","La constructora no gana y no se presenta","La licitación queda desierta","Las patronales piden un decreto"],"Meses","Hay revisión de precios o baja el petróleo.","En 2022 acabó en el Real Decreto-ley 3/2022."]];
+const IB='<svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.200"/><path d="M11 10v5M11 7h.01"/></svg>';
+const inf=k=>`<button class="inf" data-inf="${k}" aria-label="Qué es: ${INFO[k][0]}">${IB}</button>`;
+function abreInfo(k){const d=$("#inf"),x=INFO[k];let h;
+  if(x)h=`<h2>${x[0]}</h2><p>${x[1]}</p><p class="g">${x[2]}</p>`;
+  else{const l=lectura().find(z=>z[0]==k),q=MOV[l[3]];h=`<p class="g" style="margin:0">${k}</p><h2>${l[1]}</h2><div class="caja">${l[2]}</div><p>${q[0]}</p>${listas(q)}`}
+  d.innerHTML=`<div class="pop">${h}<button class="sec" autofocus>Entendido</button></div>`;d.showModal();d.scrollTop=0;$("button.sec",d).onclick=()=>d.close()}
+const listas=q=>`<div class="fila" style="border:0"><span class="sube b">Sube si</span><span>${q[1].join("<br>")}</span></div><div class="fila"><span class="baja b">Baja si</span><span>${q[2].join("<br>")}</span></div>${q[3]?`<p class="g p" style="margin-top:10px">${q[3]}</p>`:""}`;
 
 /* ---------- cálculo ---------- */
 function motor({reparto,cambios=[],inicial,mensual,desde}){
@@ -216,7 +329,7 @@ const mezcla=k=>({[k]:100});
 
 /* ---------- juntar histórico y precios vivos ---------- */
 function prepara(){
-  A=Object.entries(D.config.cartera_mensual.activos).map(([k,v])=>({k,...v}));K=A[0].k;A.forEach((a,i)=>col[a.k]=`var(--c${i%5})`);
+  A=Object.entries(D.config.cartera_mensual.activos).map(([k,v])=>({k,...v}));K=A[0].k;A.forEach((a,i)=>col[a.k]=`var(--c${a.c??i%5})`);
   F=D.fechas.map(ms);P={};for(const a of A)P[a.k]=[...D.precios[a.k]];
   const u=V&&V.ultimos||{},fondos=A.filter(a=>!a.ticker.endsWith("-EUR")&&u[a.ticker]).map(a=>ms(u[a.ticker][0])),hoy=fondos.length?Math.max(...fondos):0;
   if(hoy>=F.at(-1)){if(hoy>F.at(-1)){F.push(hoy);for(const a of A)P[a.k].push(P[a.k].at(-1))}
@@ -227,6 +340,7 @@ function prepara(){
     return{...x,valores:null,t,v,hoy:intradia(dia[x.ticker],v)}});
   const c=CFG();R=motor({reparto:c.reparto_inicial,cambios:c.cambios,inicial:c.inicial,mensual:c.al_mes,desde:ms(D.config.fecha_inicio)});
   A.forEach((a,j)=>{a.valor=R.uds[j]*P[a.k].at(-1);a.puesto=R.puesto[j];a.objetivo=R.objetivo[a.k]||0;a.hoy=intradia(dia[a.ticker],P[a.k])});
+  AV=A.filter(a=>a.objetivo>0||a.valor>.5).sort((a,b)=>b.objetivo-a.objetivo);
   // valor de la cartera a lo largo del día, con lo que tienes hoy
   INTRA=null;const n=F.length;
   if(R.t.length>1&&n>1){const s=A.map(a=>dia[a.ticker]||[[],[]]),ini=Math.min(...A.map((a,j)=>a.ticker.endsWith("-EUR")||!s[j][0].length?Infinity:s[j][0][0]));
@@ -283,7 +397,7 @@ function mini(v,neu){v=v.filter(x=>x!=null);if(v.length<2)return'<span class="mi
 const segm=(id,ops,sel)=>`<div class="segm" id="${id}" role="group">${ops.map(o=>`<button data-v="${o}" aria-pressed="${o==sel}">${o}</button>`).join("")}</div>`;
 const alPulsar=(id,f)=>$("#"+id).onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));f(b.dataset.v)};
 const ley=s=>`<div class="ley">${s.map(r=>`<span><i class="punto" style="background:${r.color}"></i>${r.nombre}</span>`).join("")}</div>`;
-const mas=(id,tit,res,cuerpo,abierto)=>`<details class="hoja" data-d="${id}" ${est.ab[id]??abierto?"open":""}><summary><h2>${tit}</h2><span class="g p">${res}</span>${CHEV}</summary><div class="dentro">${cuerpo}</div></details>`;
+const mas=(id,tit,res,cuerpo,abierto,i)=>`<details class="hoja" data-d="${id}" ${est.ab[id]??abierto?"open":""}><summary><h2>${tit}${i?inf(i):""}</h2><span class="g p">${res}</span>${CHEV}</summary><div class="dentro">${cuerpo}</div></details>`;
 const fila=(a,b,c="")=>`<div class="fila"><span class="g">${a}</span><span class="b ${c}">${b}</span></div>`;
 const ancho=()=>innerWidth>860;
 
@@ -291,16 +405,20 @@ const ancho=()=>innerWidth>860;
 function proxima(){const m=CFG().al_mes,v=A.map(a=>a.valor),tot=v.reduce((a,b)=>a+b,0)+m,meta=A.map(a=>a.objetivo/100*tot);
   if(v.some((x,j)=>Math.abs(x/tot*100-A[j].objetivo)>CFG().desvio_para_vender))return{toca:1,o:meta.map((q,j)=>q-v[j])};
   const f=meta.map((q,j)=>Math.max(q-v[j],0)),s=f.reduce((a,b)=>a+b,0);return{o:f.map(x=>m*x/s)}}
+const SEG=["^NDX","^GSPC","^STOXX50E","^IBEX","EURUSD=X","EURPLN=X","BZ=F","^TNX"];
+function seguir(){const l=SEG.map(t=>M.findIndex(x=>x.ticker==t)).filter(i=>i>=0);if(!l.length)return"";
+  const f=i=>{const x=M[i],r=cambioM(x,1);return`<button class="it" data-ver="m:${i}"><span><b>${x.nombre}</b><i>${num(x.v.at(-1),x.unidad)}</i></span>${mini((x.hoy?x.hoy.v:x.v.slice(-20)),neutro(x))}<span><span class="pill ${tonoM(x,r)}">${txtM(x,r)}</span></span></button>`},h=Math.ceil(l.length/2);
+  return`<section class="hoja" style="margin-top:20px"><h2>Para seguir de cerca${inf("seguir")}</h2><p class="g p">No los tienes, pero mueven lo tuyo.</p><div class="lista par"><div>${l.slice(0,h).map(f).join("")}</div><div>${l.slice(h).map(f).join("")}</div></div></section>`}
 function vCartera(m){
   const n=R.t.length-1,val=R.valor[n],ap=R.aportado[n],gan=val-ap,tot=R.indice[n]-1,px=proxima(),nm=F5.format(Date.UTC(2026,(new Date(R.t[n]).getUTCMonth()+1)%12,1));
-  const mx=Math.max(...A.map(a=>Math.max(a.valor/val,a.objetivo/100)))*1.05,cd=Math.min(...caidas(R.indice)),vo=vol(R.indice);
+  const mx=Math.max(...AV.map(a=>Math.max(a.valor/val,a.objetivo/100)))*1.05,cd=Math.min(...caidas(R.indice)),vo=vol(R.indice);
   if(est.rango=="1D"&&!INTRA&&n)est.rango="Todo";
   m.innerHTML=`<section class="heroe"><div class="g" id="rot"></div><div class="grande" id="gr"></div><div class="delta" id="dl"></div><div id="gc"></div><div id="lg"></div>
-  ${n?`<div class="centro">${segm("rg",INTRA?["1D","1S","1M","1A","Todo"]:["1S","1M","1A","Todo"],est.rango)}<button class="chip" id="cp" aria-pressed="${est.comp}">Comparar</button></div>`:""}</section>
-  <div class="dos"><section class="hoja"><h2>Tus inversiones</h2><div class="lista">${A.map(a=>{const h=hace(F,P[a.k],1);return`<button class="it av" data-ver="a:${a.k}"><span class="ava" style="--k:${col[a.k]}">${LETRA[a.k]||a.nombre[0]}</span><span><b>${a.nombre.split(" (")[0]}</b><i>${peso(a.valor/val)}</i></span>${mini(P[a.k].slice(atras(F,30)))}<span><b>${eur(a.valor)}</b><i class="${tono(h)}">${flecha(h)}${pct(h)}</i></span></button>`}).join("")}</div></section>
-  <div class="pila">${mas("prox","Próxima compra",`${eur(CFG().al_mes)} en ${nm}`,`<p class="g p" style="margin-bottom:8px">El primer día de bolsa de ${nm}. Con los pesos de ahora${px.toca?", y ajustando lo que se ha desviado":""}:</p>`+A.map((a,j)=>Math.abs(px.o[j])<.5?"":fila((px.o[j]>0?"Comprar ":"Vender ")+a.nombre.split(" (")[0],eur(Math.abs(px.o[j])))).join(""),ancho())}
-  ${mas("rep","Reparto",px.toca?"Toca ajustar":"En su sitio",`<div class="apil">${A.map(a=>`<i style="flex:${a.valor} 1 0;background:${col[a.k]}"></i>`).join("")}</div>${A.map(a=>`<div><div style="display:flex;justify-content:space-between"><span>${a.nombre}</span><span><b>${peso(a.valor/val)}</b> <span class="g p">de ${a.objetivo} %</span></span></div><div class="pista"><i style="width:${a.valor/val/mx*100}%;background:${col[a.k]}"></i><b style="left:${a.objetivo/100/mx*100}%"></b></div></div>`).join("")}<p class="g p">La marca es tu objetivo. Si algo se aleja más de ${CFG().desvio_para_vender} puntos, se recoloca en la siguiente compra.</p>`)}
-  ${mas("nums","Todos los números",`${pct(tot)} en total`,fila("Has metido",eur(ap))+fila("Resultado",eurS(gan),tono(gan/ap))+fila("Rentabilidad",pct(tot),tono(tot))+fila("Peor caída",pct(cd),tono(cd))+fila("Volatilidad anual",vo==null?"faltan días":peso(vo))+A.map(a=>fila("Resultado de "+a.nombre.split(" (")[0],eurS(a.valor-a.puesto),tono((a.valor-a.puesto)/val))).join(""))}</div></div>`;
+  ${n?`<div class="centro">${segm("rg",INTRA?["1D","1S","1M","1A","Todo"]:["1S","1M","1A","Todo"],est.rango)}<button class="chip" id="cp" aria-pressed="${est.comp}">Comparar</button>${inf("comparar")}</div>`:""}</section>
+  <div class="dos"><section class="hoja"><h2>Tus inversiones${inf("inversiones")}</h2><div class="lista">${AV.map(a=>{const h=hace(F,P[a.k],1);return`<button class="it av" data-ver="a:${a.k}"><span class="ava" style="--k:${col[a.k]}">${LETRA[a.k]||a.nombre[0]}</span><span><b>${a.nombre.split(" (")[0]}</b><i>${peso(a.valor/val)}</i></span>${mini(P[a.k].slice(atras(F,30)))}<span><b>${eur(a.valor)}</b><i class="${tono(h)}">${flecha(h)}${pct(h)}</i></span></button>`}).join("")}</div></section>
+  <div class="pila">${mas("prox","Próxima compra",`${eur(CFG().al_mes)} en ${nm}`,`<p class="g p" style="margin-bottom:8px">El primer día de bolsa de ${nm}. Con los pesos de ahora${px.toca?", y ajustando lo que se ha desviado":""}:</p>`+A.map((a,j)=>Math.abs(px.o[j])<.5?"":fila((px.o[j]>0?"Comprar ":"Vender ")+a.nombre.split(" (")[0],eur(Math.abs(px.o[j])))).join(""),ancho(),"prox")}
+  ${mas("rep","Reparto",px.toca?"Toca ajustar":"En su sitio",`<div class="apil">${AV.map(a=>`<i style="flex:${a.valor} 1 0;background:${col[a.k]}"></i>`).join("")}</div>${AV.map(a=>`<div><div style="display:flex;justify-content:space-between"><span>${a.nombre}</span><span><b>${peso(a.valor/val)}</b> <span class="g p">de ${a.objetivo} %</span></span></div><div class="pista"><i style="width:${a.valor/val/mx*100}%;background:${col[a.k]}"></i><b style="left:${a.objetivo/100/mx*100}%"></b></div></div>`).join("")}<p class="g p">La marca es tu objetivo. Si algo se aleja más de ${CFG().desvio_para_vender} puntos, se recoloca en la siguiente compra.</p>`,0,"rep")}
+  ${mas("nums","Todos los números",`${pct(tot)} en total`,fila("Has metido",eur(ap))+fila("Resultado",eurS(gan),tono(gan/ap))+fila("Rentabilidad",pct(tot),tono(tot))+fila("Peor caída",pct(cd),tono(cd))+fila("Volatilidad anual",vo==null?"faltan días":peso(vo))+AV.map(a=>fila("Resultado de "+a.nombre.split(" (")[0],eurS(a.valor-a.puesto),tono((a.valor-a.puesto)/val))).join(""),0,"nums")}</div></div>${seguir()}`;
   const dib=()=>{
     if(!n){const s=motor({...actual(),desde:F.at(-1)-365*DIA});$("#rot").textContent="Tu cartera";$("#gr").textContent=eur(val);$("#dl").innerHTML='<span class="g">Recién empezada. Mañana verás aquí cómo se mueve.</span>';
       grafico($("#gc"),{t:s.t,series:[{nombre:"Simulación",color:"var(--c0)",v:s.valor},{nombre:"Dinero metido",color:"var(--gris)",raya:1,v:s.aportado}],fmt:v=>eur(v),mide:(r,a,b)=>razonAp(s,a,b)});$("#lg").innerHTML='<p class="g p">Mientras tanto, una simulación: este reparto durante el último año.</p>';return}
@@ -325,51 +443,71 @@ const puntos=r=>flecha(r/100)+men(nf(2,"s").format(limpia(r,2)))+" p.";
 const txtM=(x,r)=>r==null?"sin datos":x.unidad=="tipo"?puntos(r):flecha(r)+pct(r);
 const neutro=x=>["tipo","nivel","cambio"].includes(x.unidad),tonoM=(x,r)=>r==null||neutro(x)?"":tono(r);
 function lectura(){const b=n=>M.find(x=>x.ticker==n),r=[];let x;
-  if(x=b("^VIX")){const v=x.v.at(-1);r.push(["Miedo",v<15?"Calma":v<20?"Normal":v<30?"Nervios":"Miedo serio",`El VIX está en ${nf(1).format(v)}. Por debajo de 15 suele haber calma y por encima de 30, miedo serio.`])}
-  if(x=b("^TNX")){const q=cambioM(x,30);if(q!=null)r.push(["Tipos",q>.15?"Subiendo":q<-.15?"Bajando":"Estables",`El bono de EE. UU. está al ${nf(2).format(x.v.at(-1))} % (${men(nf(2,"s").format(limpia(q,2)))} puntos en un mes). ${q>.15?"Presiona a la bolsa, los bonos y el oro.":q<-.15?"Alivia, salvo que baje por temor a una recesión.":"Sin presión nueva por este lado."}`])}
-  if(x=b("BZ=F")){const q=hace(x.t,x.v,30);if(q!=null)r.push(["Energía",q>.08?"Más cara":q<-.08?"Más barata":"Estable",`El petróleo Brent ha variado un ${pct(q,1)} en un mes. ${q>.08?"Si dura, empuja la inflación en los meses siguientes.":q<-.08?"Quita presión a la inflación.":"Sin sorpresas para la inflación."}`])}
-  if(x=b("^GSPC")){const q=x.v.at(-1)/Math.max(...x.v.slice(atras(x.t,365)))-1;r.push(["Bolsa",q>-.05?"En lo alto":q>-.1?"Retrocede":q>-.2?"Corrección":"Bajista",`El S&P 500 está a un ${pct(q,1)} de su máximo de los últimos 12 meses.`])}
+  if(x=b("^VIX")){const v=x.v.at(-1);r.push(["Miedo",v<15?"Calma":v<20?"Normal":v<30?"Nervios":"Miedo serio",`El VIX está en ${nf(1).format(v)}. Por debajo de 15 suele haber calma y por encima de 30, miedo serio.`,"^VIX"])}
+  if(x=b("^TNX")){const q=cambioM(x,30);if(q!=null)r.push(["Tipos",q>.15?"Subiendo":q<-.15?"Bajando":"Estables",`El bono de EE. UU. está al ${nf(2).format(x.v.at(-1))} % (${men(nf(2,"s").format(limpia(q,2)))} puntos en un mes). ${q>.15?"Presiona a la bolsa, los bonos y el oro.":q<-.15?"Alivia, salvo que baje por temor a una recesión.":"Sin presión nueva por este lado."}`,"^TNX"])}
+  if(x=b("BZ=F")){const q=hace(x.t,x.v,30);if(q!=null)r.push(["Energía",q>.08?"Más cara":q<-.08?"Más barata":"Estable",`El petróleo Brent ha variado un ${pct(q,1)} en un mes. ${q>.08?"Si dura, empuja la inflación en los meses siguientes.":q<-.08?"Quita presión a la inflación.":"Sin sorpresas para la inflación."}`,"BZ=F"])}
+  if(x=b("^GSPC")){const q=x.v.at(-1)/Math.max(...x.v.slice(atras(x.t,365)))-1;r.push(["Bolsa",q>-.05?"En lo alto":q>-.1?"Retrocede":q>-.2?"Corrección":"Bajista",`El S&P 500 está a un ${pct(q,1)} de su máximo de los últimos 12 meses.`,"^GSPC"])}
   return r}
 function vMercados(m){
   if(!M.length){m.innerHTML='<div class="vacio g">No se han podido descargar los mercados. Tu cartera sí está al día. Se volverá a intentar solo.</div>';return}
-  m.innerHTML=`<div class="lect">${lectura().map(l=>`<details data-d="l${l[0]}" ${est.ab["l"+l[0]]?"open":""}><summary><span class="g p">${l[0]}</span><b>${l[1]}</b>${CHEV}</summary><p class="g p">${l[2]}</p></details>`).join("")}</div>
-  <div class="centro">${segm("mv",Object.keys(VENT),est.per)}<button class="chip" id="mm" aria-pressed="${est.mapa}">Ver en mapa</button></div><div id="ml"></div>`;
+  m.innerHTML=`<div class="lect">${lectura().map(l=>`<button class="t" data-inf="${l[0]}"><span class="g p">${l[0]}</span><b>${l[1]}</b>${IB}</button>`).join("")}</div>
+  <div class="centro">${segm("mv",Object.keys(VENT),est.per)}<button class="chip" id="mm" aria-pressed="${est.mapa}">Ver en mapa</button>${inf("mapa")}</div><div id="ml"></div>`;
   const dib=()=>{const d=VENT[est.per],esc={1:.025,7:.06,30:.12,365:.4}[d];
     $("#ml").innerHTML=est.mapa?`<div class="mapa">${M.map((x,i)=>{const r=cambioM(x,d),q=neutro(x)||r==null?0:Math.min(1,Math.abs(r)/esc);return`<button data-ver="m:${i}" style="${q?`background:color-mix(in srgb,var(--${r>0?"sube":"baja"}) ${Math.round(8+q*28)}%,var(--sup2))`:""}"><span class="p">${x.nombre}</span><strong>${txtM(x,r)}</strong></button>`}).join("")}</div>`
-    :`<div class="grupos">${[...new Set(M.map(x=>x.grupo))].map(g=>`<section class="hoja"><h2>${g}</h2><div class="lista">${M.map((x,i)=>{if(x.grupo!=g)return"";const r=cambioM(x,d),v=d==1&&x.hoy?x.hoy.v:x.v.slice(atras(x.t,Math.max(d,7)));return`<button class="it" data-ver="m:${i}"><span><b>${x.nombre}</b><i>${num(x.v.at(-1),x.unidad)}</i></span>${mini(v.length>90?v.filter((_,j)=>j%3==0||j==v.length-1):v,neutro(x))}<span><span class="pill ${tonoM(x,r)}">${txtM(x,r)}</span></span></button>`}).join("")}</div></section>`).join("")}</div>`};
+    :`<div class="grupos">${[...new Set(M.map(x=>x.grupo))].map(g=>`<section class="hoja"><h2>${g}${INFO[g]?inf(g):""}</h2><div class="lista">${M.map((x,i)=>{if(x.grupo!=g)return"";const r=cambioM(x,d),v=d==1&&x.hoy?x.hoy.v:x.v.slice(atras(x.t,Math.max(d,7)));return`<button class="it" data-ver="m:${i}"><span><b>${x.nombre}</b><i>${num(x.v.at(-1),x.unidad)}</i></span>${mini(v.length>90?v.filter((_,j)=>j%3==0||j==v.length-1):v,neutro(x))}<span><span class="pill ${tonoM(x,r)}">${txtM(x,r)}</span></span></button>`}).join("")}</div></section>`).join("")}</div>`};
   alPulsar("mv",v=>{est.per=v;dib()});$("#mm").onclick=e=>{est.mapa=!est.mapa;e.currentTarget.setAttribute("aria-pressed",est.mapa);dib()};dib()}
 
 /* ---------- ficha ---------- */
 function ficha(id){
-  const[tp,k]=id.split(":"),a=tp=="a"?A.find(z=>z.k==k):null,x=a?{nombre:a.nombre,nota:a.que_es||"",unidad:"euros",t:F,v:P[k],hoy:a.hoy}:M[k],dl=$("#dlg"),tip=x.unidad=="tipo";
+  const[tp,k]=id.split(":"),a=tp=="a"?A.find(z=>z.k==k):null,x=a?{nombre:a.nombre,nota:a.que_es||"",ticker:k,unidad:"euros",t:F,v:P[k],hoy:a.hoy}:M[k],dl=$("#dlg"),tip=x.unidad=="tipo";
   const v1=x.v.slice(atras(x.t,365)),mx=Math.max(...v1),mn=Math.min(...v1),u=x.v.at(-1),ops=[...(x.hoy?["1D"]:[]),"1S","1M","1A","5A"];if(!ops.includes(est.drango))est.drango="1M";
   const cam=[["Un día",1],["Una semana",7],["Un mes",30],["Seis meses",182],["Un año",365],["Tres años",1096]].map(([n,d])=>{const r=cambioM(x,d);return fila(n,txtM(x,r),tonoM(x,r))}).join("");
   dl.innerHTML=`<div class="det"><div class="tope"><button id="dx" aria-label="Cerrar"><svg class="ic" viewBox="0 0 22 22"><path d="M6 6l10 10M16 6L6 16"/></svg></button></div>
   <div class="heroe" style="padding-top:0"><div class="g" id="dn"></div><div class="grande" id="dg"></div><div class="delta" id="dd"></div><div id="dq"></div><div class="centro">${segm("dr",ops,est.drango)}</div></div>
-  <p class="c g" style="margin:20px auto 22px;max-width:46ch">${x.nota}</p><div class="pila">
+  <p class="c g" style="margin:20px auto 22px;max-width:46ch">${a?x.nota:MOV[x.ticker]?"":x.nota}</p><div class="pila">
   ${a?`<section class="hoja">${fila("Tienes",eur(a.valor))+fila("Resultado",eurS(a.valor-a.puesto),tono((a.valor-a.puesto)/(a.valor||1)))+fila("Peso",peso(a.valor/R.valor.at(-1))+", objetivo "+a.objetivo+" %")}</section>`:""}
+  ${MOV[x.ticker]?`<section class="hoja"><h2>De qué depende</h2><p style="margin:4px 0 8px">${MOV[x.ticker][0]}</p>${listas(MOV[x.ticker])}</section>`:""}
+  <div id="emp"></div>
   ${mas("fc","Cambios","de un día a tres años",cam,!a)}
   ${mas("fr","Máximos y riesgo",tip?"":pct(u/mx-1,1)+" del máximo",fila("Máximo en 12 meses",num(mx,x.unidad))+fila("Mínimo en 12 meses",num(mn,x.unidad))+(tip?"":fila("Volatilidad anual",vol(v1)==null?"faltan días":peso(vol(v1)))+fila("Peor caída en 5 años",pct(Math.min(...caidas(x.v.slice(atras(x.t,1826))))))))}</div></div>`;
   const dib=()=>{const h=est.drango=="1D",i=h?0:atras(x.t,DIAS[est.drango]),v=h?x.hoy.v:x.v.slice(i),t=h?x.hoy.t:x.t.slice(i),dif=(p,q)=>tip?v[q]-v[p]:v[q]/v[p]-1,tot=dif(0,v.length-1);
     const pon=j=>{const q=j??v.length-1,r=dif(0,q);$("#dn").textContent=j==null?x.nombre:h?fmom(t[j]):fcorta(t[j]);$("#dg").textContent=num(v[q],x.unidad);$("#dd").innerHTML=`<span class="${tonoM(x,r)}">${txtM(x,r)}</span> <span class="g">${{"1D":"en el día","1S":"en una semana","1M":"en un mes","1A":"en un año","5A":"en 5 años"}[est.drango]}</span>`};
-    grafico($("#dq"),{t,series:[{nombre:x.nombre,color:neutro(x)?"var(--marca)":`var(--${tot>=0?"sube":"baja"})`,v}],fmt:z=>num(z,x.unidad),limpio:1,base:v[0],horas:h,alto:260,mide:(r,p,q)=>[txtM(x,dif(p,q)),tonoM(x,dif(p,q))],mover:pon});pon(null)};
+    grafico($("#dq"),{t,series:[{nombre:x.nombre,color:neutro(x)?"var(--marca)":`var(--${tot>=0?"sube":"baja"})`,v}],fmt:z=>num(z,x.unidad),limpio:1,base:v[0],horas:h,alto:260,mide:(r,p,q)=>[txtM(x,dif(p,q)),tonoM(x,dif(p,q))],mover:pon});pon(null);pintaEmpresas(x.ticker)};
   dl.showModal();dl.scrollTop=0;alPulsar("dr",v=>{est.drango=v;dib()});dib();$("#dx").onclick=()=>dl.close()}
+
+/* ---------- empresas de un índice ---------- */
+let eo="Tamaño",et=false;
+function pintaEmpresas(tk){const X=D.indices&&D.indices[tk],E=V&&V.empresas,el=$("#emp");if(!X||!E||!Object.keys(E).length){el.innerHTML="";return}
+  const j={"1D":1,"1S":2,"1M":3,"1A":4,"5A":4}[est.drango],per={1:"el último día",2:"una semana",3:"un mes",4:"un año"}[j];
+  let l=X.lista.filter(e=>E[e[0]]&&E[e[0]][j]!=null).map((e,i)=>({n:e[1],w:e[2],r:E[e[0]][j],i}));if(!l.length){el.innerHTML="";return}
+  const up=l.filter(e=>e.r>0).length,dn=l.filter(e=>e.r<0).length,W=l.filter(e=>e.w).map(e=>({...e,p:e.w*e.r})).sort((a,b)=>b.p-a.p),ab=est.ab.emp??true;
+  const pt=e=>`${e.n} <span style="white-space:nowrap">${pct(e.r,1)}</span>`,mas3=W.filter(e=>e.p>0).slice(0,3),men3=W.filter(e=>e.p<0).slice(-3).reverse();
+  if(eo=="Suben")l=l.filter(e=>e.r>0).sort((a,b)=>b.r-a.r);if(eo=="Bajan")l=l.filter(e=>e.r<0).sort((a,b)=>a.r-b.r);
+  const tot=l.length,ver=et?l:l.slice(0,8);
+  el.innerHTML=`<section class="hoja"><h2>Empresas que lo mueven${inf("empresas")}</h2><p class="g p">${X.nota} En ${per}, <b class="sube">suben ${up}</b> y <b class="baja">bajan ${dn}</b>.</p>
+  <div class="apil" style="margin:12px 0"><i style="flex:${up} 1 0;background:var(--sube)"></i><i style="flex:${dn} 1 0;background:var(--baja)"></i></div>
+  ${W.length?`<div class="fila" style="border:0"><span class="g">Empujan hacia arriba</span><span>${mas3.map(pt).join("<br>")||"Ninguna"}</span></div><div class="fila"><span class="g">Tiran hacia abajo</span><span>${men3.map(pt).join("<br>")||"Ninguna"}</span></div>`:""}
+  <div class="centro" style="margin:12px 0 6px">${segm("eo",["Tamaño","Suben","Bajan"],eo)}</div>
+  <div>${ver.map(e=>`<div class="fila"><span>${e.n}${e.w?` <span class="g p">${nf(2).format(e.w)} %</span>`:""}</span><b class="${tono(e.r)}">${flecha(e.r)}${pct(e.r)}</b></div>`).join("")||'<p class="g c">Ninguna en este plazo.</p>'}</div>
+  ${tot>8?`<button class="sec" id="em" style="margin-top:8px">${et?"Ver menos":"Ver las "+tot}</button>`:""}${X.fecha?`<p class="g p c" style="margin-top:10px">Pesos del ${X.fecha}. Cambian poco a poco.</p>`:""}</section>`;
+  alPulsar("eo",v=>{eo=v;et=false;pintaEmpresas(tk)});if($("#em"))$("#em").onclick=()=>{et=!et;pintaEmpresas(tk)}}
 
 /* ---------- simulador ---------- */
 let S;
 function vSimular(m){
-  S=S||{r:{...R.objetivo},ini:CFG().inicial,mes:CFG().al_mes,an:"5 años"};const otros=A.slice(1);
-  m.innerHTML=`<div class="simu"><section class="hoja ctl"><h2>Prueba a cambiarlo</h2><div class="vivo"><span class="g p">Tendrías</span><b id="sv"></b></div>
+  S=S||{r:{...R.objetivo},ini:CFG().inicial,mes:CFG().al_mes,an:"5 años"};const otros=A.slice(1),vis=otros.filter(a=>!a.candidato||S.mas||S.r[a.k]>0);
+  m.innerHTML=`<div class="simu"><section class="hoja ctl"><h2>Prueba a cambiarlo${inf("simular")}</h2><div class="vivo"><span class="g p">Tendrías</span><b id="sv"></b></div>
   <label class="d"><span>Empezar con <b id="vi"></b></span><input type="range" id="si" min="0" max="50000" step="500"></label>
   <label class="d"><span>Añadir cada mes <b id="vm"></b></span><input type="range" id="sm" min="0" max="2000" step="50"></label>
-  ${otros.map(a=>`<label class="d"><span><span><i class="punto" style="background:${col[a.k]}"></i>${a.nombre}</span><b id="v_${a.k}"></b></span><input type="range" data-k="${a.k}" min="0" max="100" step="5"></label>`).join("")}
+  ${vis.map(a=>`<label class="d"><span><span><i class="punto" style="background:${col[a.k]}"></i>${a.nombre}</span><b id="v_${a.k}"></b></span><input type="range" data-k="${a.k}" min="0" max="100" step="5"></label>`).join("")}
   <div class="fila" style="margin-top:12px"><span><i class="punto" style="background:${col[K]}"></i>El resto, en liquidez</span><b id="vc"></b></div>
+  ${vis.length<otros.length?'<button class="sec" id="mf" style="margin-top:10px">Añadir otros fondos</button>':""}
   <button class="sec" id="vol" style="margin-top:10px">Volver a mi cartera</button></section>
   <section class="heroe" style="padding-top:0"><div class="g" id="srot"></div><div class="grande" id="sg"></div><div class="delta" id="sd"></div><div id="sq"></div><div id="sl"></div><div class="centro">${segm("sa",["1 año","3 años","5 años"],S.an)}</div></section>
-  <div class="pila extra" style="grid-column:1/-1"><section class="hoja"><h2>Frente a otras opciones</h2><div class="lista" id="st"></div></section>${mas("mam","Mes a mes","Rentabilidad en %",'<div class="tabla"><table id="sc"></table></div>')}</div></div>`;
+  <div class="pila extra" style="grid-column:1/-1"><section class="hoja"><h2>Frente a otras opciones${inf("opciones")}</h2><div class="lista" id="st"></div></section>${alternativas()}${consultor()}${mas("mam","Mes a mes","Rentabilidad en %",'<div class="tabla"><table id="sc"></table></div>',0,"mam")}</div></div>`;
   $("#si").value=S.ini;$("#sm").value=S.mes;const llena=i=>i.style.setProperty("--v",(i.value-i.min)/(i.max-i.min)*100+"%");
   const calc=()=>{S.r[K]=100-otros.reduce((a,o)=>a+(S.r[o.k]||0),0);$("#vi").textContent=eur(S.ini);$("#vm").textContent=eur(S.mes);$("#vc").textContent=S.r[K]+" %";
-    otros.forEach(o=>{$("#v_"+o.k).textContent=(S.r[o.k]||0)+" %";$(`[data-k=${o.k}]`).value=S.r[o.k]||0});$$("input[type=range]",m).forEach(llena);
+    vis.forEach(o=>{$("#v_"+o.k).textContent=(S.r[o.k]||0)+" %";$(`[data-k=${o.k}]`).value=S.r[o.k]||0});$$("input[type=range]",m).forEach(llena);
     if(!S.ini&&!S.mes){$("#srot").textContent="Pon algo de dinero para empezar";$("#sg").textContent=eur(0);["#sd","#sq","#sl","#st","#sc","#sv"].forEach(q=>$(q).innerHTML="");return}
     const c={inicial:S.ini||S.mes,mensual:S.mes,desde:Math.max(F[0],F.at(-1)-{"1 año":365,"3 años":1096,"5 años":1826}[S.an]*DIA)},Z=motor({...c,reparto:S.r}),W=P.world&&motor({...c,reparto:mezcla("world")}),L=motor({...c,reparto:mezcla(K)}),n=Z.t.length-1;
     const se=[{nombre:"Esta mezcla",color:"var(--c0)",v:Z.valor,s:Z}];if(W)se.push({nombre:"Todo a MSCI World",color:"var(--c1)",v:W.valor,s:W});se.push({nombre:"Todo a liquidez",color:"var(--c2)",v:L.valor,s:L},{nombre:"Dinero metido",color:"var(--gris)",raya:1,v:Z.aportado});
@@ -383,31 +521,76 @@ function vSimular(m){
   let pend=0;const pide=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;if($("#sq"))calc()})};
   $("#si").oninput=e=>{S.ini=+e.target.value;pide()};$("#sm").oninput=e=>{S.mes=+e.target.value;pide()};
   $$("[data-k]",m).forEach(i=>i.oninput=()=>{const k=i.dataset.k,ot=otros.reduce((a,o)=>o.k==k?a:a+(S.r[o.k]||0),0);S.r[k]=Math.min(+i.value,100-ot);pide()});
-  $("#vol").onclick=()=>{S=null;vSimular(m)};alPulsar("sa",v=>{S.an=v;calc()});calc()}
+  $("#vol").onclick=()=>{S=null;vSimular(m)};if($("#mf"))$("#mf").onclick=()=>{S.mas=1;vSimular(m)};
+  $("#alt").onclick=e=>{const b=e.target.closest("[data-alt]");if(!b)return;const i=+b.dataset.alt;S.r=i<0?{...R.objetivo}:{...D.config.alternativas[i].r};vSimular(m);scrollTo({top:0,behavior:"smooth"})};alPulsar("sa",v=>{S.an=v;calc()});calc()}
+
+function alternativas(){const L=(D.config.alternativas||[]).filter(a=>Object.keys(a.r).every(k=>P[k]));if(!L.length)return'<div id="alt"></div>';
+  const c={inicial:CFG().inicial,mensual:CFG().al_mes,desde:Math.max(F[0],F.at(-1)-1826*DIA)},an=(F.at(-1)-c.desde)/DIA/365.25;
+  const f=(n,r,i,x)=>{const z=motor({...c,reparto:r}),y=z.indice.at(-1)**(1/an)-1,d=Math.min(...caidas(z.indice));return`<div style="border-top:1px solid var(--linea)"><button class="it" data-alt="${i}" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${n}</b><i>${Object.entries(r).filter(q=>q[1]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+" % "+A.find(a=>a.k==k).nombre.split(" (")[0]).join(", ")}</i></span><span><b class="${tono(y)}">${pct(y,1)}</b><i>peor ${pct(d,1)}</i></span></button>${x?`<p class="p" style="padding:0 10px 14px"><b class="sube">A favor.</b> ${x.si} <b class="baja">En contra.</b> ${x.no}</p>`:""}</div>`};
+  return`<section class="hoja" id="alt"><h2>Carteras que dejamos fuera${inf("alter")}</h2><p class="g p" style="margin-bottom:8px">Ganancia por año y peor caída en los últimos ${nf(0).format(an)} años. Toca una para probarla.</p>${f("La tuya",R.objetivo,-1)}${L.map(a=>f(a.n,a.r,D.config.alternativas.indexOf(a),a)).join("")}</section>`}
+function consultor(){const c=D.config.consultor;if(!c)return"";
+  return`<section class="hoja"><h2>Opinión de consultor${inf("consul")}</h2><p class="g p" style="margin-bottom:6px">Escrito el ${fcorta(ms(c.fecha))}. Para pensar, no es asesoramiento.</p>${c.dudas.map((q,i)=>`<details data-d="q${i}" ${est.ab["q"+i]?"open":""} style="border-top:1px solid var(--linea)"><summary style="padding:14px 0;min-height:52px"><span class="b" style="flex:1">${q[0]}</span>${CHEV}</summary><p style="padding-bottom:14px">${q[1]}</p></details>`).join("")}
+  <div style="border-top:1px solid var(--linea);padding-top:16px"><p class="b" style="margin-bottom:8px">Consejos para no meter la pata</p><ul style="margin:0;padding-left:20px;display:grid;gap:9px">${c.consejos.map(x=>`<li>${x}</li>`).join("")}</ul></div></section>`}
+
+/* ---------- examen ---------- */
+const EX=[["^VIX","^GSPC",-1,"Sube el miedo, baja la bolsa"],["^NDX","world",1,"Sube el Nasdaq, sube tu MSCI World"],["^TNX","bonos",-1,"Suben los tipos de EE. UU., bajan tus bonos"],["^TNX","GC=F",-1,"Suben los tipos, baja el oro"],["EURUSD=X","GC=F",1,"Baja el dólar, sube el oro"],["^NDX","BTC-EUR",1,"Sube el Nasdaq, sube el Bitcoin"],["^TNX","BTC-EUR",-1,"Suben los tipos, baja el Bitcoin"],["BZ=F","^TNX",1,"Sube el petróleo, suben los tipos"],["HG=F","^GSPC",1,"Sube el cobre, sube la bolsa"],["JPY=X","^NDX",1,"Se dispara el yen, cae la tecnología"],["EURUSD=X","world",-1,"Sube el euro, baja tu MSCI World"],["world","oro",0,"El oro va por libre respecto a tu bolsa"]];
+const serie=k=>P[k]?{t:F,v:P[k],nombre:A.find(a=>a.k==k).nombre}:M.find(x=>x.ticker==k);
+function semanas(x,desde){const o=new Map();x.t.forEach((t,i)=>{if(t>=desde)o.set(Math.floor((t/DIA+3)/7),x.v[i])});return o}
+function relacion(a,b,desde){const X=serie(a),Y=serie(b);if(!X||!Y)return null;const p=semanas(X,desde),q=semanas(Y,desde),u=[],w=[],d=(x,m,k)=>x.unidad=="tipo"?m.get(k)-m.get(k-1):m.get(k)/m.get(k-1)-1;
+  for(const k of p.keys())if(p.has(k-1)&&q.has(k)&&q.has(k-1)){u.push(d(X,p,k));w.push(d(Y,q,k))}
+  const n=u.length;if(n<30)return null;const mu=u.reduce((s,x)=>s+x)/n,mw=w.reduce((s,x)=>s+x)/n;return{n,c:u.reduce((s,x,i)=>s+(x-mu)*(w[i]-mw),0)/(n-1)/desv(u)/desv(w),j:u.filter((x,i)=>x*w[i]>0).length/n}}
+function vExamen(m){const fin=F.at(-1),res=EX.map(e=>{const l=relacion(e[0],e[1],fin-1826*DIA),y=relacion(e[0],e[1],fin-365*DIA);if(!l)return null;
+    const juz=r=>e[2]==0?(Math.abs(r.c)<.25?["Se cumple","bueno"]:["A medias","medio"]):r.c*e[2]>=.15?["Se cumple","bueno"]:r.c*e[2]>-.15?["Casi no se ve","medio"]:["Va al revés","alto"];
+    return{e,l,y,v:juz(l),w:y&&juz(y),s:Math.round((e[2]<0?1-l.j:l.j)*100)}}).filter(Boolean),ok=res.filter(x=>x.v[1]=="bueno").length;
+  const X=D.config.predicciones,B=X?X.lista.map(q=>({...q,...corrige(q,ms(X.desde))})):[],hechas=B.filter(q=>q.fin&&q.bien!=null),nota=hechas.length?hechas.reduce((s,q)=>s+(q.p/100-(q.bien?1:0))**2,0)/hechas.length:null;
+  m.innerHTML=`<section class="heroe"><h2 style="font-size:22px">¿Acierto o no?</h2><p class="g" style="margin:6px auto 0;max-width:54ch">Dos pruebas: si las cadenas se cumplen con precios reales, y si acierto cuando me mojo.</p></section>
+  <div class="dos" style="margin-top:14px"><section class="hoja"><h2>¿Se cumplen las cadenas?${inf("examen")}</h2><p class="g p" style="margin-bottom:6px">${ok} de ${res.length} se cumplen en los últimos 5 años, semana a semana.</p>
+  ${res.map(x=>`<div class="fila" style="align-items:center"><span><b>${x.e[3]}</b><br><span class="g p">${x.e[2]?`Pasó ${x.s} de cada 100 semanas`:`Relación de ${men(nf(2).format(limpia(x.l.c,2)))} sobre 1`}${x.w&&x.w[0]!=x.v[0]?`. Último año: ${x.w[0].toLowerCase()}`:""}</span></span><span class="niv ${x.v[1]}">${x.v[0]}</span></div>`).join("")}</section>
+  <section class="hoja"><h2>Predicciones con fecha${inf("predi")}</h2>${X?`<p class="g p" style="margin-bottom:6px">Escritas el ${fcorta(ms(X.desde))}. ${nota==null?`Todavía sin nota: la primera fecha es el ${fcorta(Math.min(...B.map(q=>ms(q.hasta))))}.`:`Acertadas ${hechas.filter(q=>q.bien).length} de ${hechas.length}. Nota: ${nf(2).format(nota)}, y una moneda al aire saca 0,25.`}</p>
+  ${B.map(q=>`<div class="fila" style="align-items:center"><span><b>${q.t}</b><br><span class="g p">Le doy un ${q.p} %, hasta el ${fcorta(ms(q.hasta))}. ${q.por}</span></span><span class="niv ${q.bien==null?"":q.bien?"bueno":"alto"}">${q.bien==null?"Sin datos":q.fin?(q.bien?"Acertada":"Fallada"):q.bien?"De momento, sí":"De momento, no"}</span></div>`).join("")}`:'<p class="g">Llegarán con la próxima revisión.</p>'}</section></div>`}
+function corrige(q,desde){const x=serie(q.q),h=ms(q.hasta);if(!x)return{bien:null};const i0=x.t.findLastIndex(t=>t<=desde),z=x.t.findLastIndex(t=>t<=h);if(i0<0||z<i0)return{bien:null};const b=x.v[i0],u=x.v[z],tr=x.v.slice(i0,z+1),mx=Math.max(...tr),mn=Math.min(...tr);
+  let fin=x.t.at(-1)>=h||Date.now()>h+4*DIA,bien;
+  if(q.tipo=="techo")bien=mx/b-1<=q.val;if(q.tipo=="suelo")bien=mn/b-1>q.val;if(q.tipo=="maximo")bien=mx<=q.val;
+  if(["techo","suelo","maximo"].includes(q.tipo)&&!bien)fin=true;
+  if(z==i0&&!["techo","suelo","maximo","rango","quieto"].includes(q.tipo))return{bien:null,fin:false};
+  if(q.tipo=="baja")bien=u<b;if(q.tipo=="sube")bien=u>b;if(q.tipo=="rango")bien=u>=q.val[0]&&u<=q.val[1];if(q.tipo=="quieto")bien=Math.abs(u/b-1)<q.val;
+  if(q.tipo=="mas"){const y=serie(q.val),j=y.t.findLastIndex(t=>t<=desde),k=y.t.findLastIndex(t=>t<=h);bien=Math.abs(u/b-1)>Math.abs(y.v[k]/y.v[j]-1)}
+  return{bien,fin}}
 
 /* ---------- riesgo ---------- */
-const ESC=[["Guerra que no corta la energía","Un susto corto",{world:-7,oro:3,btc:-10}],["Inflación y tipos al alza","Parecido a 2022",{world:-15,oro:0,btc:-60}],["Pinchazo de la IA","Caída larga de la tecnología",{world:-45,oro:0,btc:-70}],["Crisis financiera","Parecido a 2008",{world:-50,oro:5,btc:-70}]];
-function vRiesgo(m){
+const ESC=[["Se arregla lo de Irán","La buena noticia",{world:6,bonos:1,oro:-3,btc:8}],["Paro e impagos solo en España","Muy local",{world:-2,bonos:1,oro:1,btc:-3}],["Guerra que no corta la energía","Un susto corto, tipo Cuba",{world:-7,bonos:-1,oro:3,btc:-10}],["Crisis de deuda en Francia o Italia","Parecido a 2011-2012",{world:-10,bonos:-4,oro:5,btc:-20}],["Inflación y tipos al alza","Parecido a 2022",{world:-15,bonos:-6,oro:0,btc:-60}],["Pinchazo de la IA","Caída larga de la tecnología",{world:-45,bonos:3,oro:0,btc:-70}],["Crisis financiera","Parecido a 2008",{world:-50,bonos:3,oro:5,btc:-70}]];
+const RS={"Ahora":vAhora,"¿Y si…?":vEscen,"Cadenas":vCad,"Examen":vExamen};
+function vRiesgo(m){est.rs=est.rs||"Ahora";m.innerHTML=`<div class="centro" style="margin:8px 0 6px">${segm("rs",Object.keys(RS),est.rs)}</div><div id="rm"></div>`;
+  const d=()=>RS[est.rs]($("#rm"));alPulsar("rs",v=>{est.rs=v;d();scrollTo(0,0)});d()}
+function vivoDe(t){const i=M.findIndex(x=>x.ticker==t);if(i<0)return"";const x=M[i],r=cambioM(x,30);return`<button class="it" data-ver="m:${i}" style="margin:0 -10px;width:calc(100% + 20px)"><span><b>${x.nombre}</b><i>${num(x.v.at(-1),x.unidad)}, en un mes</i></span>${mini(x.v.slice(atras(x.t,30)),neutro(x))}<span><span class="pill ${tonoM(x,r)}">${txtM(x,r)}</span></span></button>`}
+function vAhora(m){const X=D.config.situacion;if(!X){m.innerHTML='<p class="vacio g">Todavía no hay resumen de la situación. Llegará con la próxima revisión mensual.</p>';return}
+  const d=Math.floor((Date.now()-ms(X.fecha))/DIA),N={alto:"Muy pendiente",medio:"Vigilar",bajo:"Sin prisa",bueno:"A favor"};
+  m.innerHTML=`<section class="heroe"><h2 style="font-size:22px">Qué está pasando${inf("situacion")}</h2><p style="margin:8px auto 6px;max-width:60ch">${X.resumen}</p><p class="g p">Escrito el ${fcorta(ms(X.fecha))}${d>40?". Ya tiene más de un mes: toca pedir la revisión":""}.</p></section>
+  <div class="pila" style="gap:12px;margin-top:14px">${X.temas.map((t,i)=>`<details class="hoja" data-d="s${i}" ${est.ab["s"+i]?"open":""}><summary><h2>${t.t}</h2><span class="niv ${t.nivel}">${N[t.nivel]}</span>${CHEV}</summary><div class="dentro texto"><p>${t.pasa}</p><p><b>Cómo te afecta</b>${t.tu}</p><p><b>Qué mirar</b>${t.ojo}</p>${t.mira.map(vivoDe).join("")}<p class="g p" style="margin:8px 0 0">Fuentes: ${t.f}.</p></div></details>`).join("")}</div>`}
+function vCad(m){const g=[...new Set(CAD.map(c=>c[0]))];
+  m.innerHTML=`<section class="heroe"><h2 style="font-size:22px">Una cosa lleva a otra${inf("cadenas")}</h2><p class="g" style="margin:6px auto 0;max-width:52ch">Para entender las noticias. Toca una y sigue los pasos.</p></section>${g.map(q=>`<h2 style="margin:22px 4px 10px">${q}</h2><div class="pila" style="gap:10px">${CAD.map((c,i)=>c[0]!=q?"":`<details class="hoja" data-d="k${i}" ${est.ab["k"+i]?"open":""}><summary><h2>${c[1]}</h2><span class="niv ${NIVEL[c[2]][1]}">${NIVEL[c[2]][0]}</span>${CHEV}</summary><div class="dentro texto"><ol class="pasos">${c[3].map(p=>`<li>${p}</li>`).join("")}</ol><p><b>Cuánto tarda</b>${c[4]}</p><p><b>Se rompe si</b>${c[5]}</p><p><b>El dato</b>${c[6]}</p></div></details>`).join("")}</div>`).join("")}`}
+function vEscen(m){
   const val=R.valor.at(-1),Z=motor({...actual(),desde:F[0]}),cd=caidas(Z.indice),pe=Math.min(...cd),i1=atras(F,365),golpe=(a,e)=>a.k==K?0:e[a.k]??e.world,corto=a=>a.nombre.split(" (")[0];
   const rs=Object.fromEntries(A.map(a=>[a.k,rent(P[a.k].slice(i1))])),cr=(x,y)=>{const mx=x.reduce((a,b)=>a+b)/x.length,my=y.reduce((a,b)=>a+b)/y.length;return x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/(x.length-1)/desv(x)/desv(y)};
-  m.innerHTML=`<section class="heroe"><h2>¿Y si pasa algo gordo?</h2><p class="g" style="margin:4px auto 0;max-width:52ch">Lo que les pasaría a tus ${eur(val)}. Son supuestos para hacerte una idea, no una previsión.</p></section>
+  m.innerHTML=`<section class="heroe"><h2 style="font-size:22px">¿Y si pasa algo?${inf("escen")}</h2><p class="g" style="margin:4px auto 0;max-width:52ch">Lo que les pasaría a tus ${eur(val)}. Son supuestos para hacerte una idea, no una previsión.</p></section>
   <div class="dos" style="margin-top:16px"><section class="hoja"><div class="lista" style="margin-top:-8px">${ESC.map(e=>{const g=A.reduce((s,a)=>s+a.valor*golpe(a,e[2])/100,0);return`<div class="it sin"><span><b>${e[0]}</b><i>${e[1]}</i></span><span><b class="${tono(g/val)}">${eurS(g)}</b><i>${pct(g/val,1)}</i></span></div>`}).join("")}</div></section>
-  <section class="hoja c"><h2>Caídas que habrías vivido</h2><p class="g p">Con esta mezcla, la peor fue de ${pct(pe,1)}, el ${fcorta(Z.t[cd.indexOf(pe)])}.</p><div id="rq"></div></section></div>
-  <div class="pila" style="margin-top:20px">${mas("sup","Supuestos que he usado","",ESC.map(e=>`<div class="fila"><span class="g">${e[0]}</span><span>${A.slice(1).map(a=>`${corto(a)} <b>${pct(golpe(a,e[2])/100,0)}</b>`).join("<br>")}</span></div>`).join(""))}
-  ${mas("mov","Cuánto se mueve cada cosa","",A.map(a=>{const s=P[a.k].slice(i1);return`<div class="fila"><span><i class="punto" style="background:${col[a.k]}"></i>${corto(a)}</span><span><b>${peso(vol(s))}</b> <span class="g p">al año, peor día ${pct(Math.min(...rs[a.k]),1)}</span></span></div>`}).join(""))}
-  ${mas("cor","Si se mueven a la vez","",`<p class="g p" style="margin-bottom:10px">1 es que van juntos, 0 que van por libre y −1 que van al revés. Cuanto más bajo, mejor se compensan.</p><div class="tabla"><table><thead><tr><th></th>${A.map(a=>`<th>${corto(a)}</th>`).join("")}</tr></thead><tbody>${A.map(a=>`<tr><td>${corto(a)}</td>${A.map(b=>{const q=a===b?1:cr(rs[a.k],rs[b.k]);return`<td><span style="background:color-mix(in srgb,var(--${q<0?"c4":"c0"}) ${Math.round(Math.abs(q)*38)}%,var(--sup2))">${men(nf(2).format(limpia(q,2)))}</span></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`)}</div>`;
+  <section class="hoja c"><h2>Caídas que habrías vivido${inf("caidas")}</h2><p class="g p">Con esta mezcla, la peor fue de ${pct(pe,1)}, el ${fcorta(Z.t[cd.indexOf(pe)])}.</p><div id="rq"></div></section></div>
+  <div class="pila" style="margin-top:20px">${mas("sup","Supuestos que he usado","",ESC.map(e=>`<div class="fila"><span class="g">${e[0]}</span><span>${AV.map(a=>`${corto(a)} <b>${pct(golpe(a,e[2])/100,0)}</b>`).join("<br>")}</span></div>`).join(""))}
+  ${mas("mov","Cuánto se mueve cada cosa","",AV.map(a=>{const s=P[a.k].slice(i1);return`<div class="fila"><span><i class="punto" style="background:${col[a.k]}"></i>${corto(a)}</span><span><b>${peso(vol(s))}</b> <span class="g p">al año, peor día ${pct(Math.min(...rs[a.k]),1)}</span></span></div>`}).join(""))}
+  ${mas("cor","Si se mueven a la vez","",`<p class="g p" style="margin-bottom:10px">1 es que van juntos, 0 que van por libre y −1 que van al revés. Cuanto más bajo, mejor se compensan.</p><div class="tabla"><table><thead><tr><th></th>${AV.map(a=>`<th>${corto(a)}</th>`).join("")}</tr></thead><tbody>${AV.map(a=>`<tr><td>${corto(a)}</td>${AV.map(b=>{const q=a===b?1:cr(rs[a.k],rs[b.k]);return`<td><span style="background:color-mix(in srgb,var(--${q<0?"c4":"c0"}) ${Math.round(Math.abs(q)*38)}%,var(--sup2))">${men(nf(2).format(limpia(q,2)))}</span></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`,0,"cor")}</div>`;
   grafico($("#rq"),{t:Z.t,series:[{nombre:"Bajo el máximo",color:"var(--baja)",v:cd}],fmt:(v,e)=>pct(v,e?0:1),cero:1,alto:230,mide:(r,a,b)=>{const q=Z.indice[b]/Z.indice[a]-1;return[flecha(q)+pct(q),tono(q)]}})}
 
 /* ---------- historial ---------- */
 function informe(){const n=R.t.length-1,val=R.valor[n],l=[`# Informe para revisión, ${fcorta(R.t[n])}`,"",`Patrimonio ${eur(val)}, aportado ${eur(R.aportado[n])}, rentabilidad ${pct(R.indice[n]-1)}, peor caída ${pct(Math.min(...caidas(R.indice)))}`,"","| Activo | Valor | Peso | Objetivo | Resultado | 1 mes | 1 año |","|---|---|---|---|---|---|---|"];
-  for(const a of A)l.push(`| ${a.nombre} | ${eur(a.valor)} | ${peso(a.valor/val)} | ${a.objetivo} % | ${eurS(a.valor-a.puesto)} | ${pct(hace(F,P[a.k],30))} | ${pct(hace(F,P[a.k],365))} |`);
+  for(const a of AV)l.push(`| ${a.nombre} | ${eur(a.valor)} | ${peso(a.valor/val)} | ${a.objetivo} % | ${eurS(a.valor-a.puesto)} | ${pct(hace(F,P[a.k],30))} | ${pct(hace(F,P[a.k],365))} |`);
   l.push("","## Mercados","","| Mercado | Último | 1 mes | 1 año |","|---|---|---|---|");for(const x of M)l.push(`| ${x.nombre} | ${num(x.v.at(-1),x.unidad)} | ${txtM(x,cambioM(x,30))} | ${txtM(x,cambioM(x,365))} |`);
   l.push("","## Órdenes de los últimos 40 días","");for(const o of R.ordenes)if(o.t>=R.t[n]-40*DIA)for(const[k,e]of o.o)l.push(`- ${fcorta(o.t)}: ${e>0?"compra":"venta"} ${eur(Math.abs(e))} de ${A.find(a=>a.k==k).nombre}`);
-  l.push("","## config.json actual","","```json",JSON.stringify(D.config,null,2),"```");return l.join("\n")}
+  const PX=D.config.predicciones;if(PX){l.push("","## Predicciones","");for(const q of PX.lista){const z=corrige(q,ms(PX.desde));l.push(`- ${q.t} (${q.p} %, hasta ${q.hasta}): ${z.bien==null?"sin datos":(z.fin?"":"de momento, ")+(z.bien?"sí":"no")}`)}}
+  l.push("","## config.json actual","","```json",JSON.stringify({fecha_inicio:D.config.fecha_inicio,cartera_mensual:CFG(),situacion:"escrita el "+(D.config.situacion?.fecha||"nunca")+" (Claude la reescribe entera en cada revisión)"},null,2),"```");return l.join("\n")}
 function vHistorial(m){
   const nom=Object.fromEntries(A.map(a=>[a.k,a.nombre.split(" (")[0]])),cb=[...CFG().cambios].reverse();
   m.innerHTML=`<div class="dos" style="margin-top:12px"><section class="pila ops" style="gap:10px"><h2 class="c">Compras y ventas</h2>${(L=>L.slice(0,6).join("")+(L.length>6?mas("ant","Anteriores",L.length-6+" meses",`<div class="pila" style="gap:10px">${L.slice(6).join("")}</div>`):""))([...R.ordenes].reverse().map((o,i)=>mas("o"+o.t,fcorta(o.t),o.t==R.t[0]?"Inicio, "+eur(o.entra):o.camb?"Cambio de reparto":eur(o.entra),o.o.map(([k,e])=>`<div class="fila"><span><i class="punto" style="background:${col[k]}"></i>${nom[k]}</span><span><span class="g">${e>0?"Compra":"Venta"}</span> <b>${eur(Math.abs(e))}</b></span></div>`).join(""),i==0)))}</section>
-  <div class="pila"><section class="hoja c"><h2>Revisión del mes</h2><p class="g" style="margin:0 auto 14px;max-width:36ch">Copia el informe y pégaselo a Claude con el texto “revisión del mes”.</p><button class="lleno" id="ci">Copiar informe</button></section>
+  <div class="pila"><section class="hoja c"><h2>Revisión del mes${inf("revision")}</h2><p class="g" style="margin:0 auto 14px;max-width:36ch">Copia el informe y pégaselo a Claude con el texto “revisión del mes”.</p><button class="lleno" id="ci">Copiar informe</button></section>
   <section class="hoja"><h2 class="c">Cambios de reparto</h2>${cb.length?cb.map(x=>`<div style="padding-top:12px"><b>${fcorta(ms(x.fecha))}</b>${x.motivo?`<p class="g p">${x.motivo}</p>`:""}${Object.entries(x.reparto).map(([k,v])=>fila(nom[k]||k,v+" %")).join("")}</div>`).join(""):'<p class="g c">Todavía ninguno. Cuando cambies el reparto quedará apuntado aquí, y con “Comparar” verás si ayudó.</p>'}</section>
   ${window.EJEMPLO?"":'<section class="hoja c"><h2>Este dispositivo</h2><p class="g p" style="margin-bottom:14px">La clave y la última copia de los datos se guardan solo aquí.</p><button class="sec" id="sal">Cerrar sesión y borrarlo todo</button></section>'}</div></div>`;
   if($("#sal"))$("#sal").onclick=()=>{["clave","datos","vivo"].forEach(k=>guarda(k));location.reload()};
@@ -429,6 +612,8 @@ $("#tema").onclick=()=>{const t=document.documentElement.dataset.tema=="oscuro"?
 $("nav").innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}"><svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><path d="${ICO[k]}"/></svg>${v[0]}</button>`).join("");
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b&&D){try{history.replaceState(null,"","#"+b.dataset.v)}catch{}ir(b.dataset.v)}};
 $("#m").addEventListener("click",e=>{const x=e.target.closest("[data-ver]");if(x)ficha(x.dataset.ver)});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-inf]");if(x){e.preventDefault();e.stopPropagation();abreInfo(x.dataset.inf)}},true);
+$("#inf").addEventListener("click",e=>{if(e.target.id=="inf")e.target.close()});
 document.addEventListener("toggle",e=>{const d=e.target.dataset?.d;if(d)est.ab[d]=e.target.open},true);
 $("#dlg").addEventListener("click",e=>{if(e.target.id=="dlg")e.target.close()});
 
@@ -447,7 +632,7 @@ async function actualiza(clave){ // baja lo nuevo; el histórico solo si ha camb
 async function refresca(){if(ocupado||window.EJEMPLO||!D)return;ocupado=true;$("#hora").classList.add("gira");const antes=V&&V.hora,sr=sinRed;
   try{await actualiza(lee("clave"))}catch(e){if(e=="clave"||e=="permiso"){guarda("clave");D=null;entrada(e)}else if(e=="red")sinRed=true}
   ocupado=false;$("#hora").classList.remove("gira");
-  if(D&&(V&&V.hora!=antes||sr!=sinRed)&&!$("#dlg").open&&(est.vista!="simular"||sr!=sinRed)){const y=scrollY;dibuja();scrollTo(0,y)}else if(D&&V)$("#hora span").textContent=fmom(Date.parse(V.hora))}
+  if(D&&(V&&V.hora!=antes||sr!=sinRed)&&!$("#dlg").open&&!$("#inf").open&&(est.vista!="simular"||sr!=sinRed)){const y=scrollY;dibuja();scrollTo(0,y)}else if(D&&V)$("#hora span").textContent=fmom(Date.parse(V.hora))}
 $("#hora").onclick=refresca;
 setInterval(()=>{if(!document.hidden&&Date.now()-ultima>24e4)refresca()},6e4);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-ultima>6e4)refresca()});
